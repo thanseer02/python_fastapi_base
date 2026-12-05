@@ -78,7 +78,6 @@ def generate_project(
     repo_name = validate_project_name(project_name)
     _ = normalize_package_name(repo_name)
     py_ver = validate_python_version(python_version)
-    py_tag = f"py{py_ver.replace('.', '')}"
 
     if not template_dir.is_dir():
         raise FileNotFoundError(f"Template directory not found: {template_dir}")
@@ -97,7 +96,6 @@ def generate_project(
         [
             ('name = "fastapi-base"', f'name = "{repo_name}"'),
             ('requires-python = ">=3.11"', f'requires-python = ">={py_ver}"'),
-            ('target-version = "py311"', f'target-version = "{py_tag}"'),
             ('python_version = "3.11"', f'python_version = "{py_ver}"'),
         ],
     )
