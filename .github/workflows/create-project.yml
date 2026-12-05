@@ -45,7 +45,7 @@ jobs:
 
       # GitHub repository secrets
       USER_NAME: ${{ secrets.USER_NAME }}
-      TOKEN: ${{ secrets.TOKEN }}
+      TOKEN: ${{ secrets.FAST_API }}
 
     steps:
       # Step 1: Download the generator repository
