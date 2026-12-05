@@ -1,0 +1,36 @@
+Metadata-Version: 2.4
+Name: fastapi-base
+Version: 0.1.0
+Summary: Reusable, production-ready FastAPI modular monolith starter
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi<1.0.0,>=0.115.0
+Requires-Dist: uvicorn[standard]<1.0.0,>=0.32.0
+Requires-Dist: pydantic<3.0.0,>=2.9.0
+Requires-Dist: pydantic-settings<3.0.0,>=2.6.0
+Requires-Dist: sqlalchemy<3.0.0,>=2.0.35
+Requires-Dist: alembic<2.0.0,>=1.14.0
+Requires-Dist: psycopg[binary]<4.0.0,>=3.2.0
+Provides-Extra: dev
+Requires-Dist: pytest<9.0.0,>=8.3.0; extra == "dev"
+Requires-Dist: httpx<1.0.0,>=0.27.0; extra == "dev"
+Requires-Dist: ruff<1.0.0,>=0.8.0; extra == "dev"
+Requires-Dist: mypy<2.0.0,>=1.13.0; extra == "dev"
+
+# Python Base Project
+
+A clean, layered Python project template following strict separation of concerns.
+
+## Documentation
+
+- [MASTER_PROMPT.md](MASTER_PROMPT.md) — Coding standards and feature workflow
+- [ARCHITECTURE.md](ARCHITECTURE.md) — Layer responsibilities and directory layout
+
+## Setup & Testing
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
+```
