@@ -1,3 +1,4 @@
+
 name: Create FastAPI Project
 
 on:
@@ -8,14 +9,17 @@ on:
         required: true
         type: string
         default: "main"
+
       project_name:
         description: "Python project/package name (e.g. my_service)"
         required: true
         type: string
+
       repo_name:
         description: "New GitHub repository name (e.g. my-service)"
         required: true
         type: string
+
       python_version:
         description: "Python version for the generated project"
         required: true
@@ -32,22 +36,72 @@ permissions:
 jobs:
   create-project:
     runs-on: ubuntu-latest
+
     env:
       BRANCH: ${{ inputs.branch }}
       PROJECT_NAME: ${{ inputs.project_name }}
       REPO_NAME: ${{ inputs.repo_name }}
       PYTHON_VERSION: ${{ inputs.python_version }}
+
+      # GitHub repository secrets
       USER_NAME: ${{ secrets.USER_NAME }}
       TOKEN: ${{ secrets.TOKEN }}
 
     steps:
+      # Step 1: Download the generator repository
       - name: Checkout generator repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
+      # Step 2: Configure Python
       - name: Set up selected Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ inputs.python_version }}
 
+      # Step 3: Check required inputs and credentials
+      - name: Validate configuration
+        shell: bash
+        run: |
+          set -e
+
+          echo "Checking project configuration..."
+
+          if [[ -z "$USER_NAME" ]]; then
+            echo "ERROR: USER_NAME secret is missing."
+            exit 1
+          fi
+
+          if [[ -z "$TOKEN" ]]; then
+            echo "ERROR: TOKEN secret is missing."
+            exit 1
+          fi
+
+          if [[ -z "$PROJECT_NAME" ]]; then
+            echo "ERROR: PROJECT_NAME is missing."
+            exit 1
+          fi
+
+          if [[ -z "$REPO_NAME" ]]; then
+            echo "ERROR: REPO_NAME is missing."
+            exit 1
+          fi
+
+          if [[ -z "$BRANCH" ]]; then
+            echo "ERROR: BRANCH is missing."
+            exit 1
+          fi
+
+          echo "All required configuration is available."
+          echo "GitHub username: $USER_NAME"
+          echo "Repository name: $REPO_NAME"
+          echo "Project name: $PROJECT_NAME"
+          echo "Python version: $PYTHON_VERSION"
+
+      # Step 4: Run FastAPI project generator
       - name: Run bootstrap script
-        run: bash scripts/bootstrap.sh
+        shell: bash
+        run: |
+          chmod +x scripts/bootstrap.sh
+          bash scripts/bootstrap.sh
