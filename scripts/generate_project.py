@@ -136,7 +136,30 @@ def generate_project(
         ],
     )
 
+    validate_generated_project(output_dir, repo_name, py_ver)
     return output_dir
+
+
+def validate_generated_project(
+    output_dir: Path, project_name: str, python_version: str
+) -> None:
+    """Verify the generated project meets all separation and content rules."""
+    readme_text = (output_dir / "README.md").read_text(encoding="utf-8")
+
+    required_terms = [project_name, python_version, ".venv", "uvicorn", "pytest", "alembic"]
+    for term in required_terms:
+        if term not in readme_text:
+            raise ValueError(f"Generated README.md is missing required term: {term!r}")
+
+    forbidden_terms = ["REPO_CREATION_TOKEN", "create-project.yml", "fastapi-base"]
+    for term in forbidden_terms:
+        if term in readme_text:
+            raise ValueError(f"Generated README.md contains forbidden term: {term!r}")
+
+    if (output_dir / "scripts" / "generate_project.py").exists():
+        raise ValueError("Generator script must not be present in generated project.")
+    if (output_dir / ".github" / "workflows" / "create-project.yml").exists():
+        raise ValueError("Generator workflow must not be present in generated project.")
 
 
 def main() -> int:
